@@ -1,6 +1,8 @@
 # atto-locks.rs
 
-Distributed mutual exclusion. Public reusable component of [Atto Open Infra](https://github.com/atto-open-infra). Initial design; capabilities below are planned, not verified.
+Distributed mutual exclusion. Public reusable component of [Atto Open Infra](https://github.com/atto-open-infra). Linux reference implementation for cooperative local processes. Distributed capabilities below remain planned.
+
+Use a stable private directory per resource on a local filesystem with advisory locking, atomic rename and directory sync. Provision once with create. Never replace, roll back or share the directory with untrusted writers. Scope snapshots to their originating directory. Only the stored integer is protected. External writes require their own atomic fencing. Guard release or process death relinquishes exclusion once all descriptors close. A paused holder can block progress indefinitely. On I/O error drop the guard and inspect state after reacquisition. Run `cargo test` on Linux with Rust 1.89 or newer.
 
 ## Architecture and API
 
